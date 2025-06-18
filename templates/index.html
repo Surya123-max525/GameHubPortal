@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Gaming Platform - Home{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero-section text-center mb-5">
+        <h1 class="display-4 mb-3">
+            <i class="fas fa-trophy text-warning me-3"></i>
+            Gaming Platform
+        </h1>
+        <p class="lead">Challenge yourself with our collection of classic games!</p>
+    </div>
+
+    <div class="row g-4">
+        {% for game_id, game in games.items() %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card game-card h-100" onclick="location.href='{{ url_for('game', game_name=game_id) }}'">
+                <div class="card-body text-center">
+                    <div class="game-icon mb-3">{{ game.icon }}</div>
+                    <h5 class="card-title">{{ game.title }}</h5>
+                    <p class="card-text">{{ game.description }}</p>
+                    <div class="game-meta mb-3">
+                        <span class="badge bg-secondary me-2">{{ game.difficulty }}</span>
+                        <span class="badge bg-info">{{ game.players }}</span>
+                    </div>
+                    {% if game_id in stats %}
+                    <div class="game-stats">
+                        <small class="text-muted">
+                            Played {{ stats[game_id].plays }} times
+                            {% if game_id == 'quiz' and stats[game_id].high_score > 0 %}
+                            | High Score: {{ stats[game_id].high_score }}
+                            {% elif game_id == 'snake' and stats[game_id].high_score > 0 %}
+                            | High Score: {{ stats[game_id].high_score }}
+                            {% elif game_id == 'typing_speed' and stats[game_id].best_wpm > 0 %}
+                            | Best WPM: {{ stats[game_id].best_wpm }}
+                            {% endif %}
+                        </small>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary w-100">
+                        <i class="fas fa-play me-2"></i>Play Now
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="features-section mt-5">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                <h4>Score Tracking</h4>
+                <p>Keep track of your best scores and improvement over time.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-mobile-alt fa-3x text-success mb-3"></i>
+                <h4>Responsive Design</h4>
+                <p>Play on any device - desktop, tablet, or mobile.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-users fa-3x text-info mb-3"></i>
+                <h4>Multiple Games</h4>
+                <p>Six different games to challenge different skills.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.title }} - Gaming Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h1>{{ game.icon }} {{ game.title }}</h1>
+                <p class="lead">{{ game.description }}</p>
+            </div>
+
+            <div class="card game-container">
+                <div class="card-body">
+                    <div id="typing-start" class="text-center">
+                        <h3>Test Your Typing Speed!</h3>
+                        <p>Type the given text as fast and accurately as possible.</p>
+                        <div class="mb-3">
+                            <select class="form-select" id="duration-select">
+                                <option value="30">30 seconds</option>
+                                <option value="60" selected>60 seconds</option>
+                                <option value="120">2 minutes</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-lg" id="start-typing-btn">
+                            <i class="fas fa-play me-2"></i>Start Test
+                        </button>
+                    </div>
+
+                    <div id="typing-game" class="d-none">
+                        <div class="game-stats mb-4">
+                            <div class="row text-center">
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h4 text-primary" id="wpm">0</div>
+                                        <div class="stat-label">WPM</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h4 text-success" id="accuracy">100%</div>
+                                        <div class="stat-label">Accuracy</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h4 text-warning" id="time-left">60</div>
+                                        <div class="stat-label">Time Left</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h4 text-info" id="words-typed">0</div>
+                                        <div class="stat-label">Words</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-to-type mb-3 p-3 bg-dark border rounded">
+                            <div id="text-display" class="font-monospace"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <textarea class="form-control font-monospace" id="typing-input" rows="4" 
+                                      placeholder="Start typing here..." disabled></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button class="btn btn-secondary" id="reset-typing-btn">
+                                <i class="fas fa-redo me-2"></i>Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="typing-results" class="d-none text-center">
+                        <h3>Test Complete!</h3>
+                        <div class="results-summary mb-4">
+                            <div class="row">
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h2 text-primary" id="final-wpm">0</div>
+                                        <div class="stat-label">WPM</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h2 text-success" id="final-accuracy">0%</div>
+                                        <div class="stat-label">Accuracy</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h2 text-warning" id="total-words">0</div>
+                                        <div class="stat-label">Words</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="stat">
+                                        <div class="stat-value h2 text-info" id="total-chars">0</div>
+                                        <div class="stat-label">Characters</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="try-again-typing-btn">
+                            <i class="fas fa-redo me-2"></i>Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Games
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/typing_speed.js') }}"></script>
+{% endblock %}

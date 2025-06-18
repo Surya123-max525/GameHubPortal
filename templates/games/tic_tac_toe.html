@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.title }} - Gaming Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h1>{{ game.icon }} {{ game.title }}</h1>
+                <p class="lead">{{ game.description }}</p>
+            </div>
+
+            <div class="card game-container">
+                <div class="card-body">
+                    <div class="game-info mb-3 text-center">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="player-info" id="player1">
+                                    <h5>Player 1 (X)</h5>
+                                    <div class="score">0</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div id="game-status" class="h4 text-primary">Player 1's Turn</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="player-info" id="player2">
+                                    <h5>Player 2 (O)</h5>
+                                    <div class="score">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tic-tac-toe-board mx-auto mb-4">
+                        <div class="board" id="board">
+                            <div class="cell" data-index="0"></div>
+                            <div class="cell" data-index="1"></div>
+                            <div class="cell" data-index="2"></div>
+                            <div class="cell" data-index="3"></div>
+                            <div class="cell" data-index="4"></div>
+                            <div class="cell" data-index="5"></div>
+                            <div class="cell" data-index="6"></div>
+                            <div class="cell" data-index="7"></div>
+                            <div class="cell" data-index="8"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-secondary me-2" id="reset-btn">
+                            <i class="fas fa-redo me-2"></i>Reset Game
+                        </button>
+                        <button class="btn btn-primary" id="new-game-btn">
+                            <i class="fas fa-plus me-2"></i>New Game
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Games
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tic_tac_toe.js') }}"></script>
+{% endblock %}

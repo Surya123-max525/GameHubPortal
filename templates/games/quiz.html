@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.title }} - Gaming Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h1>{{ game.icon }} {{ game.title }}</h1>
+                <p class="lead">{{ game.description }}</p>
+            </div>
+
+            <div class="card game-container">
+                <div class="card-body">
+                    <div id="quiz-start" class="text-center">
+                        <h3>Ready to test your knowledge?</h3>
+                        <p>Answer {{ questions|length }} questions and see how you score!</p>
+                        <button class="btn btn-primary btn-lg" id="start-quiz-btn">
+                            <i class="fas fa-play me-2"></i>Start Quiz
+                        </button>
+                    </div>
+
+                    <div id="quiz-game" class="d-none">
+                        <div class="quiz-header mb-4">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="progress mb-2">
+                                        <div class="progress-bar" id="progress-bar" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small class="text-muted">Question <span id="current-question">1</span> of {{ questions|length }}</small>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <div class="h4 text-primary">Score: <span id="score">0</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="question-container">
+                            <h4 id="question-text" class="mb-4"></h4>
+                            <div id="options-container" class="d-grid gap-2">
+                                <!-- Options will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-results" class="d-none text-center">
+                        <h3>Quiz Complete!</h3>
+                        <div class="results-summary mb-4">
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="stat">
+                                        <div class="stat-value h2 text-primary" id="final-score">0</div>
+                                        <div class="stat-label">Score</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat">
+                                        <div class="stat-value h2 text-success" id="percentage">0%</div>
+                                        <div class="stat-label">Accuracy</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat">
+                                        <div class="stat-value h2 text-warning" id="grade">F</div>
+                                        <div class="stat-label">Grade</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary me-2" id="play-again-btn">
+                            <i class="fas fa-redo me-2"></i>Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Games
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const quizQuestions = {{ questions | tojsonfilter }};
+</script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.title }} - Gaming Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h1>{{ game.icon }} {{ game.title }}</h1>
+                <p class="lead">{{ game.description }}</p>
+            </div>
+
+            <div class="card game-container">
+                <div class="card-body">
+                    <div class="game-stats mb-4">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="stat">
+                                    <div class="stat-value h4 text-primary" id="current-score">0</div>
+                                    <div class="stat-label">Score</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat">
+                                    <div class="stat-value h4 text-success" id="high-score">0</div>
+                                    <div class="stat-label">High Score</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="snake-start" class="text-center">
+                        <h3>Ready to play Snake?</h3>
+                        <p>Use arrow keys to control the snake. Eat food to grow!</p>
+                        <button class="btn btn-primary btn-lg" id="start-snake-btn">
+                            <i class="fas fa-play me-2"></i>Start Game
+                        </button>
+                    </div>
+
+                    <div id="snake-game" class="d-none text-center">
+                        <canvas id="snake-canvas" width="400" height="400" class="border border-secondary"></canvas>
+                        <div class="mt-3">
+                            <button class="btn btn-secondary" id="pause-btn">
+                                <i class="fas fa-pause me-2"></i>Pause
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            <small class="text-muted">Use arrow keys to move</small>
+                        </div>
+                    </div>
+
+                    <div id="snake-game-over" class="d-none text-center">
+                        <h3>Game Over!</h3>
+                        <div class="results mb-4">
+                            <p><strong>Final Score:</strong> <span id="final-snake-score"></span></p>
+                            <p id="new-high-score" class="text-warning d-none"><strong>🎉 New High Score!</strong></p>
+                        </div>
+                        <button class="btn btn-primary" id="play-again-snake-btn">
+                            <i class="fas fa-redo me-2"></i>Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Games
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/snake.js') }}"></script>
+{% endblock %}
